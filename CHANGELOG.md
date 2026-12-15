@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.8.0](https://github.com/Kehet/Kehets_AutoRoll/compare/1.7.0...1.8.0) (2026-12-15)
+
+
+### Features
+
+* show what changed after an update ([#37](https://github.com/Kehet/Kehets_AutoRoll/issues/37)) ([100ab0c](https://github.com/Kehet/Kehets_AutoRoll/commit/100ab0ca7fc3501b9d9f58b91991fc3cbe61b97f))
+* switch profile by group type ([#34](https://github.com/Kehet/Kehets_AutoRoll/issues/34)) ([afd3bad](https://github.com/Kehet/Kehets_AutoRoll/commit/afd3bad8f77cdedf233d6795223427ae58f2fe07))
+
+
+### Bug Fixes
+
+* count learnable weapon skills as equippable in Classic Era ([#28](https://github.com/Kehet/Kehets_AutoRoll/issues/28)) ([38d545f](https://github.com/Kehet/Kehets_AutoRoll/commit/38d545f53ae3d17499c081d43ca16cc00c14cec6))
+* greed on shields the character cannot equip ([#35](https://github.com/Kehet/Kehets_AutoRoll/issues/35)) ([32fca7b](https://github.com/Kehet/Kehets_AutoRoll/commit/32fca7becea4f9580097c4f087d33dd1691ec97c)), closes [#33](https://github.com/Kehet/Kehets_AutoRoll/issues/33)
+
 ## [1.7.0](https://github.com/Kehet/Kehets_AutoRoll/compare/1.6.0...1.7.0) (2026-11-15)
 
 
