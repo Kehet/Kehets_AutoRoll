@@ -277,8 +277,8 @@ ns.QUICK_RULES = {
     },
     {
         label = "Not equippable armor or weapon",
-        desc = "Greed on armor that is not your armor type and on weapons you cannot equip."
-            .. " Adds two rules, because all conditions of a rule must match.",
+        desc = "Greed on armor that is not your armor type and on weapons and shields you cannot equip."
+            .. " Adds three rules, because all conditions of a rule must match.",
         rules = {
             {
                 name = "Not equippable armor",
@@ -295,6 +295,15 @@ ns.QUICK_RULES = {
                 action = "greed",
                 conditions = {
                     { type = "itemClass", op = "oneOf", value = { [2] = true } },
+                    { type = "equippable", value = false },
+                },
+            },
+            {
+                name = "Not equippable shield",
+                enabled = true,
+                action = "greed",
+                conditions = {
+                    { type = "itemSubclass", op = "oneOf", value = { ["04:06"] = true } },
                     { type = "equippable", value = false },
                 },
             },
