@@ -818,7 +818,29 @@ local function BuildProfilesTab(tab)
         end)
     end)
     tab.reset:SetPoint("TOPLEFT", tab.copy, "BOTTOMLEFT", 2, -24)
+
+    tab.groupTitle = CreateText(tab, "GameFontNormal", width)
+    tab.groupTitle:SetPoint("TOPLEFT", tab.reset, "BOTTOMLEFT", -2, -32)
+    tab.groupTitle:SetText("Switch profile by group")
+    tab.groupHelp = CreateText(tab, "GameFontHighlightSmall", width)
+    tab.groupHelp:SetPoint("TOPLEFT", tab.groupTitle, "BOTTOMLEFT", 0, -6)
+    tab.groupHelp:SetText("This character switches to the profile set here when it joins or leaves a party or raid."
+        .. " World is when it is not in a group. A profile picked by hand stays until the group changes again.")
+
+    tab.groups = {}
+    for index, groupType in ipairs(AutoRoll.GROUP_TYPES) do
+        local label = CreateText(tab, "GameFontNormalSmall")
+        label:SetPoint("TOPLEFT", tab.groupHelp, "BOTTOMLEFT", (index - 1) * 205, -16)
+        label:SetText(groupType.label)
+        local dropdown = CreateDropdown(tab, 190)
+        dropdown:SetPoint("TOPLEFT", label, "BOTTOMLEFT", -2, -4)
+        dropdown.groupType = groupType.key
+        tab.groups[index] = dropdown
+    end
 end
+
+-- Profile names cannot be empty, so the empty key stands for no switch
+local NO_SWITCH = ""
 
 -- Profiles that hold saved data, other than the one in use
 local function OtherProfileEntries()
@@ -860,6 +882,23 @@ local function RefreshProfilesTab(tab)
             AutoRoll:RefreshOptions()
         end)
     end)
+
+    for _, dropdown in ipairs(tab.groups) do
+        local groupType = dropdown.groupType
+        SetDropdown(dropdown,
+            function()
+                local entries = { { key = NO_SWITCH, label = "|cFF9D9D9DDon't switch|r" } }
+                for _, name in ipairs(AutoRoll:GetProfileNames()) do
+                    table.insert(entries, { key = name, label = name })
+                end
+                return entries
+            end,
+            function(name) return name == (AutoRoll:GetGroupProfile(groupType) or NO_SWITCH) end,
+            function(name)
+                AutoRoll:SetGroupProfile(groupType, name ~= NO_SWITCH and name or nil)
+                AutoRoll:RefreshOptions()
+            end)
+    end
 end
 
 -- Settings pages: Kehet's AutoRoll holds the general toggles, with Rules, Profiles and Messages under it

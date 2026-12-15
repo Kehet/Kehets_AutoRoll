@@ -66,6 +66,7 @@ read_globals = {
     "INVSLOT_WRIST",
     "IsEquippedItem",
     "IsInGroup",
+    "IsInRaid",
     "IsMouseButtonDown",
     "IsPlayerSpell",
     "Item",

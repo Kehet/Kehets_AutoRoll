@@ -81,6 +81,8 @@ Mute all messages turns all of them off. Answers to slash commands always print.
 
 Settings and rules are saved in profiles. By default all characters share the Default profile. Use the Profiles page to give a character its own rules.
 
+The Profiles page can also switch profiles by group. Pick a profile for World (not in a group), Party and Raid, and the character switches to it when it joins or leaves a group. A group type left at Don't switch keeps the profile in use. These choices are saved per character.
+
 ## Commands
 
 Use `/autoroll` or `/kar`.
