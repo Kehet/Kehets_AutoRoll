@@ -29,6 +29,7 @@ read_globals = {
     "ExpandSkillHeader",
     "GameTooltip",
     "GameTooltip_Hide",
+    "GetBuildInfo",
     "GetDetailedItemLevelInfo",
     "GetInstanceInfo",
     "GetInventoryItemLink",

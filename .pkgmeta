@@ -13,4 +13,4 @@ externals:
     tag: 2.0.0
   Libs/LibKehetsChangelog-1.0:
     url: https://github.com/Kehet/LibKehetsChangelog-1.0
-    tag: 1.0.0
+    commit: 6045a0d2c54e011c7290f59dca687a7caff58b64
