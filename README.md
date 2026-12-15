@@ -94,6 +94,7 @@ Use `/autoroll` or `/kar`.
 | `/autoroll off` | Turn automatic rolling off |
 | `/autoroll dry` | Turn dry run on or off |
 | `/autoroll rules` | List the rules in chat |
+| `/autoroll changelog` | Show what changed in each version |
 | `/autoroll test <item link>` | Show which rule an item matches. Shift-click an item to insert the link. The test assumes that Need, Greed and Disenchant are all available. |
 
 ## Requirements
