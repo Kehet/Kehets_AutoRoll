@@ -12,7 +12,8 @@ LibStub("LibKehetsChangelog-1.0"):Register("Kehets_AutoRoll", {
             changes = {
                 "The Profiles page can switch the profile when you join a party or raid, and back when you leave. Pick a profile for World, Party and Raid under Switch profile by group.",
                 "Each switch prints a message. Turn it off with Profile switches on the Messages page.",
-                "The Not equippable armor or weapon quick rule now greeds on shields your character cannot equip.",
+                "The Not equippable armor or weapon quick rule now also greeds on shields your character cannot equip.",
+                "|cFFFFD100Your rules do not change by themselves.|r If you want this for shields, open /autoroll, go to Rules and click Not equippable armor or weapon again. It adds only the missing shield rule. Do this in each profile that uses it.",
                 "This window. Open it again with /autoroll changelog.",
             },
         },
