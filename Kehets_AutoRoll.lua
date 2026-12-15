@@ -16,10 +16,15 @@ AutoRoll:RegisterMessageTypes({
         desc = "Each automatic roll and the rule that made it. Dry run always shows them.",
         order = 2,
     },
+    profile = {
+        name = "Profile switches",
+        desc = "When joining or leaving a party or raid switches the profile.",
+        order = 3,
+    },
     debug = {
         name = "Debug output",
         desc = "When no rule matches an item, the item details and why each rule did not match.",
-        order = 3,
+        order = 4,
         shown = false,
         tag = "|cFF66B2FF[Debug]|r",
     },
@@ -35,6 +40,13 @@ local DEFAULTS = {
 }
 
 local DEFAULT_PROFILE = "Default"
+
+-- Group types that can each have a profile, in the order the Profiles page shows them
+AutoRoll.GROUP_TYPES = {
+    { key = "world", label = "World" },
+    { key = "party", label = "Party" },
+    { key = "raid", label = "Raid" },
+}
 
 -- Rolls this addon made, so only their bind-on-pickup and disenchant confirmations are accepted automatically
 local pendingRolls = {}
@@ -123,7 +135,8 @@ function AutoRoll:ResetProfile()
     self:OnProfileUpdated()
 end
 
--- The profile in use cannot be deleted. Characters that used a deleted profile go back to Default.
+-- The profile in use cannot be deleted. Characters that used a deleted profile go back to Default,
+-- and group types that switched to it no longer switch.
 function AutoRoll:DeleteProfile(name)
     if name == self.profileName then
         return
@@ -134,6 +147,66 @@ function AutoRoll:DeleteProfile(name)
             self.db.profileKeys[character] = nil
         end
     end
+    for character, groupProfiles in pairs(self.db.groupProfiles or {}) do
+        for groupType, profileName in pairs(groupProfiles) do
+            if profileName == name then
+                groupProfiles[groupType] = nil
+            end
+        end
+        if next(groupProfiles) == nil then
+            self.db.groupProfiles[character] = nil
+        end
+    end
+end
+
+-- The profile this character switches to for each group type, saved per character next to profileKeys:
+-- { groupProfiles = { [characterKey] = { world = profileName, party = profileName, raid = profileName } } }
+function AutoRoll:GetGroupProfile(groupType)
+    local groupProfiles = self.db.groupProfiles and self.db.groupProfiles[self.characterKey]
+    return groupProfiles and groupProfiles[groupType]
+end
+
+-- nil turns switching off for the group type. A profile set for the current group type is used at once.
+function AutoRoll:SetGroupProfile(groupType, name)
+    local db = self.db
+    if type(db.groupProfiles) ~= "table" then
+        db.groupProfiles = {}
+    end
+    local groupProfiles = db.groupProfiles[self.characterKey] or {}
+    groupProfiles[groupType] = name
+    db.groupProfiles[self.characterKey] = next(groupProfiles) and groupProfiles or nil
+    self:UpdateGroupProfile(true)
+end
+
+local function GetGroupType()
+    if IsInRaid() then
+        return "raid"
+    elseif IsInGroup() then
+        return "party"
+    end
+    return "world"
+end
+
+-- Switches only when the group type changes, so a profile picked by hand stays until the next change
+function AutoRoll:UpdateGroupProfile(force)
+    local groupType = GetGroupType()
+    if groupType == self.groupType and not force then
+        return
+    end
+    self.groupType = groupType
+    local name = self:GetGroupProfile(groupType)
+    if name and name ~= self.profileName then
+        self:SetProfile(name)
+        self:Notify("profile", "Switched to the profile \"" .. name .. "\" (" .. groupType .. ")")
+    end
+end
+
+function AutoRoll:GROUP_ROSTER_UPDATE()
+    self:UpdateGroupProfile()
+end
+
+function AutoRoll:PLAYER_ENTERING_WORLD()
+    self:UpdateGroupProfile()
 end
 
 function AutoRoll:OnProfileUpdated()
@@ -342,6 +415,8 @@ events:SetScript("OnEvent", function(self, event, ...)
         self:RegisterEvent("START_LOOT_ROLL")
         self:RegisterEvent("CONFIRM_LOOT_ROLL")
         self:RegisterEvent("CANCEL_LOOT_ROLL")
+        self:RegisterEvent("GROUP_ROSTER_UPDATE")
+        self:RegisterEvent("PLAYER_ENTERING_WORLD")
     else
         AutoRoll[event](AutoRoll, event, ...)
     end
