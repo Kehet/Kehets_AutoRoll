@@ -46,7 +46,7 @@ A new profile has no rules, so the addon does not roll until you add one. The ov
 | Button | Adds |
 |---|---|
 | Cannot need | Cannot need: if Can roll Need is No, then Greed |
-| Not equippable armor or weapon | Not equippable armor: if Item type is Armor and Your armor type is No, then Greed<br>Not equippable weapon: if Item type is Weapon and You can equip is No, then Greed |
+| Not equippable armor or weapon | Not equippable armor: if Item type is Armor and Your armor type is No, then Greed<br>Not equippable weapon: if Item type is Weapon and You can equip is No, then Greed<br>Not equippable shield: if Item subtype is Armor: Shields and You can equip is No, then Greed |
 | Already known | Already known: if Already known is Yes, then Greed |
 | Halt if quest item | Halt if quest item: if Item type is Quest, then Roll manually. Goes to the top. |
 | Halt on epic or higher | Halt on epic or higher: if Quality is at least Epic, then Roll manually. Goes to the top. |
