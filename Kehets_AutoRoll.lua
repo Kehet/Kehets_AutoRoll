@@ -83,6 +83,11 @@ function AutoRoll:LoadSavedVariables()
         KehetsAutoRollDB = {}
     end
     local db = KehetsAutoRollDB
+    -- Saved data without a changelog version is from 1.7.0 or older: show what changed since then.
+    -- A new install has no saved data, and the changelog library records it as up to date.
+    if db.changelogSeen == nil and next(db) ~= nil then
+        db.changelogSeen = "1.7.0"
+    end
     if type(db.profileKeys) ~= "table" then
         db.profileKeys = {}
     end
@@ -383,6 +388,8 @@ function AutoRoll:HandleSlashCommand(input)
         self:PrintRules()
     elseif command == "test" then
         self:TestItem(rest)
+    elseif command == "changelog" then
+        LibStub("LibKehetsChangelog-1.0"):Show("Kehets_AutoRoll")
     else
         self:Print("Unknown command.")
         self:Print(" '/autoroll' to open the settings")
@@ -390,6 +397,7 @@ function AutoRoll:HandleSlashCommand(input)
         self:Print(" '/autoroll dry' to turn dry run on or off")
         self:Print(" '/autoroll rules' to list the rules in chat")
         self:Print(" '/autoroll test <item link>' to see which rule an item would match")
+        self:Print(" '/autoroll changelog' to see what changed in each version")
     end
 end
 

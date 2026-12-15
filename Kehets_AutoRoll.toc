@@ -3,7 +3,7 @@
 ## Notes: Roll on group loot automatically with rules you edit
 ## Author: Kehet
 ## Version: @project-version@
-## OptionalDeps: LibKehetsVerbosity-2.0
+## OptionalDeps: LibKehetsVerbosity-2.0, LibKehetsChangelog-1.0
 ## SavedVariables: KehetsAutoRollDB
 ## X-Curse-Project-ID: 1750954
 ## X-Wago-ID: QNl4APNe
@@ -14,3 +14,4 @@
 Kehets_AutoRoll_Rules.lua
 Kehets_AutoRoll.lua
 Kehets_AutoRoll_Options.lua
+Kehets_AutoRoll_Changelog.lua
